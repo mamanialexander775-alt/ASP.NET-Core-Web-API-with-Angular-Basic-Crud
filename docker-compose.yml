@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: ./webapi
+    ports:
+      - "8082:80"
+    restart: always
+  frontend:
+    build: ./angular
+    ports:
+      - "3002:80"
+    depends_on:
+      - backend
+    restart: always
